@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color-scheme: light;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Whole-app color theme tokens (Light Mode: crisp tinted frame + airy canvas + elevated cards) */
+:root[data-app-theme="pink"] {
+  --app-chrome: #f6dfec;
+  --app-chrome-border: #e8c3d8;
+  --app-bg: #fcf1f7;
+  --app-surface: #fff9fc;
+  --app-surface-2: #f8e4f0;
+  --app-border: #edd0e0;
+}
+:root[data-app-theme="green"] {
+  --app-chrome: #d7efe4;
+  --app-chrome-border: #b8dfcd;
+  --app-bg: #eefaf4;
+  --app-surface: #f7fdfa;
+  --app-surface-2: #ddf2e8;
+  --app-border: #c5e6d7;
+}
+:root[data-app-theme="sky"] {
+  --app-chrome: #d9ecfa;
+  --app-chrome-border: #bad9f0;
+  --app-bg: #f0f7fd;
+  --app-surface: #f8fcff;
+  --app-surface-2: #dfeffb;
+  --app-border: #c6e0f3;
+}
+:root[data-app-theme="purple"] {
+  --app-chrome: #e5dcf7;
+  --app-chrome-border: #cfc0eb;
+  --app-bg: #f4f0fc;
+  --app-surface: #faf8ff;
+  --app-surface-2: #eae2f8;
+  --app-border: #d8ccef;
+}
+:root[data-app-theme="ocean"] {
+  --app-chrome: #d3ecef;
+  --app-chrome-border: #b0dce1;
+  --app-bg: #edf8f9;
+  --app-surface: #f6fcfd;
+  --app-surface-2: #d9eef1;
+  --app-border: #bfe2e6;
+}
+:root[data-app-theme="sunset"] {
+  --app-chrome: #f9e2d2;
+  --app-chrome-border: #ecc8b0;
+  --app-bg: #fef4ec;
+  --app-surface: #fffaf6;
+  --app-surface-2: #fae6d8;
+  --app-border: #f0d3be;
+}
+:root[data-app-theme="gold"] {
+  --app-chrome: #f5e8c2;
+  --app-chrome-border: #e4d19d;
+  --app-bg: #fdf8e8;
+  --app-surface: #fffdf5;
+  --app-surface-2: #f7eccd;
+  --app-border: #eadab0;
+}
+:root[data-app-theme="red"] {
+  --app-chrome: #f6dadb;
+  --app-chrome-border: #e5bcbe;
+  --app-bg: #fdf1f1;
+  --app-surface: #fff8f8;
+  --app-surface-2: #f7e0e1;
+  --app-border: #ebc8ca;
+}
+:root[data-app-theme="indigo"] {
+  --app-chrome: #dde2f8;
+  --app-chrome-border: #c1caee;
+  --app-bg: #f0f2fc;
+  --app-surface: #f8f9ff;
+  --app-surface-2: #e2e6f9;
+  --app-border: #cdd4f2;
+}
+:root[data-app-theme="mint"] {
+  --app-chrome: #d4f0eb;
+  --app-chrome-border: #b3e0d8;
+  --app-bg: #edf9f7;
+  --app-surface: #f6fdfc;
+  --app-surface-2: #daf2ee;
+  --app-border: #c0e6df;
+}
+:root[data-app-theme="slate"] {
+  --app-chrome: #dde3ec;
+  --app-chrome-border: #c5cedc;
+  --app-bg: #eff3f8;
+  --app-surface: #f7f9fc;
+  --app-surface-2: #e2e8f0;
+  --app-border: #cfd7e3;
+}
+:root[data-app-theme="coral"] {
+  --app-chrome: #f9dedb;
+  --app-chrome-border: #ecc1bc;
+  --app-bg: #fef2f0;
+  --app-surface: #fff9f8;
+  --app-surface-2: #fae2df;
+  --app-border: #f0ccc8;
+}
+:root[data-app-theme="lime"] {
+  --app-chrome: #e1f1cc;
+  --app-chrome-border: #c8e0a7;
+  --app-bg: #f4fae9;
+  --app-surface: #fafdf4;
+  --app-surface-2: #e6f3d3;
+  --app-border: #d2e6b6;
+}
+:root[data-app-theme="lavender"] {
+  --app-chrome: #ebe1f7;
+  --app-chrome-border: #d9c8ec;
+  --app-bg: #f7f2fc;
+  --app-surface: #fcf9ff;
+  --app-surface-2: #efe6f9;
+  --app-border: #e1d4f0;
+}
+:root[data-app-theme="berry"] {
+  --app-chrome: #f1d8ec;
+  --app-chrome-border: #e0b8d8;
+  --app-bg: #fbf0f9;
+  --app-surface: #fef8fd;
+  --app-surface-2: #f3deef;
+  --app-border: #e6c6e0;
+}
+
+/* Apply active whole-app theme to shell chrome, canvas, cards, inputs, and borders */
+:root[data-app-theme]:not([data-app-theme="default"]) body,
+:root[data-app-theme]:not([data-app-theme="default"]) .bg-\[\#F2F4F5\] {
+  background-color: var(--app-bg);
+}
+
+:root[data-app-theme]:not([data-app-theme="default"]) header,
+:root[data-app-theme]:not([data-app-theme="default"]) [data-app-chrome],
+:root[data-app-theme]:not([data-app-theme="default"]) aside[data-app-drawer] {
+  background-color: var(--app-chrome);
+  border-color: var(--app-chrome-border);
+}
+
+:root[data-app-theme]:not([data-app-theme="default"]) [data-app-chrome] > div {
+  border-color: var(--app-chrome-border);
+}
+
+:root[data-app-theme]:not([data-app-theme="default"]) .bg-white {
+  background-color: var(--app-surface);
+}
+
+:root[data-app-theme]:not([data-app-theme="default"]) .bg-neutral-50,
+:root[data-app-theme]:not([data-app-theme="default"]) .bg-neutral-100,
+:root[data-app-theme]:not([data-app-theme="default"]) .bg-neutral-200,
+:root[data-app-theme]:not([data-app-theme="default"]) .bg-\[\#E3E5EA\] {
+  background-color: var(--app-surface-2);
+}
+
+:root[data-app-theme]:not([data-app-theme="default"]) .border-neutral-200 {
+  border-color: var(--app-border);
+}
+
+:root[data-app-theme]:not([data-app-theme="default"]) .border-\[\#F2F4F5\] {
+  border-color: var(--app-bg);
+}
+
+:root[data-app-theme]:not([data-app-theme="default"]) .ring-\[\#F2F4F5\] {
+  --tw-ring-color: var(--app-bg);
+}
+
+/* Keep the key system strictly blue and white regardless of selected app theme */
+:root[data-app-theme]:not([data-app-theme="default"]) [data-key-system].bg-white,
+:root[data-app-theme]:not([data-app-theme="default"]) [data-key-system] .bg-white {
+  background-color: #ffffff;
+}
+
+/* Game details full-bleed banner fade seamlessly matching default and all 15 themes */
+.game-hero-fade {
+  background: linear-gradient(
+    to bottom,
+    rgba(242, 244, 245, 0) 0%,
+    rgba(242, 244, 245, 0.25) 36%,
+    rgba(242, 244, 245, 0.88) 70%,
+    #f2f4f5 100%
+  );
+}
+:root[data-app-theme]:not([data-app-theme="default"]) .game-hero-fade {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--app-bg) 28%, transparent) 36%,
+    color-mix(in srgb, var(--app-bg) 90%, transparent) 70%,
+    var(--app-bg) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
