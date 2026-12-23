@@ -1,0 +1,8 @@
+{
+  "name": "Roblox Mobile",
+  "description": "A private Roblox-inspired gaming with playable mini-games, Robux transfers, and live public player search.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
